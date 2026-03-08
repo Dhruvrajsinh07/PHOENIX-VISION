@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHOENIX VISION | The VR Revolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- 1. CORE VARIABLES & FONTS --- */
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-gold: #ffd700;
+            --glass-bg: rgba(10, 10, 10, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: #030305;
+            color: #e2e8f0;
+            font-family: 'Rajdhani', sans-serif;
+            /* Tech Body Font */
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-font {
+            font-family: 'Orbitron', sans-serif;
+            /* Impact Font */
+            letter-spacing: 1px;
+        }
+
+        /* --- 2. BACKGROUND ANIMATION (Cyber Grid) --- */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image:
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: gridMove 20s linear infinite;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 40%, #030305 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px);
+            }
+
+            100% {
+                transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px);
+            }
+        }
+
+        /* --- 3. GLASSMORPHISM & UI --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.1);
+        }
+
+        /* Gradient Text */
+        .text-fire {
+            background: linear-gradient(to right, #ff4d4d, #f9cb28);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-tech {
+            background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+        }
+
+
+        /* loading css */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .vr-loader {
+            text-align: center;
+            color: white;
+            font-family: Poppins, sans-serif;
+        }
+
+        .ring {
+            width: 120px;
+            height: 120px;
+            border: 4px solid transparent;
+            border-top: 4px solid #38bdf8;
+            border-radius: 50%;
+            position: absolute;
+            animation: spin 2s linear infinite;
+        }
+
+        .ring:nth-child(2) {
+            width: 90px;
+            height: 90px;
+            border-top: 4px solid #a78bfa;
+            animation-duration: 1.5s;
+        }
+
+        .ring:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            border-top: 4px solid #22d3ee;
+            animation-duration: 1s;
+        }
+
+        .vr-loader p {
+            margin-top: 150px;
+            font-size: 18px;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg)
+            }
+
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+
+    <div class="cyber-grid"></div>
+    <div class="vignette"></div>
+
+    <nav
+        class="fixed top-0 w-full z-50 glass-card border-b border-white/10 px-8 py-4 flex justify-between items-center bg-black/80">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-eye text-cyan-400 text-2xl animate-pulse"></i>
+            <h1 class="text-2xl font-black tracking-widest text-white">PHOENIX <span class="text-cyan-400">VISION</span>
+            </h1>
+        </div>
+        <ul class="hidden md:flex space-x-8 text-lg font-medium tracking-wide text-gray-400">
+            <li class="hover:text-white transition-colors cursor-pointer"><a href="#intro">Origin</a></li>
+            <li class="hover:text-white transition-colors cursor-pointer"><a href="#tech">Tech</a></li>
+            <li class="hover:text-white transition-colors cursor-pointer"><a href="#titans">Titans</a></li>
+            <li class="hover:text-white transition-colors cursor-pointer"><a href="#video-zone">Experience</a></li>
+            <li class="hover:text-white transition-colors cursor-pointer"><a href="#college">Team</a></li>
+        </ul>
+    </nav>
+
+    <header class="h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+        <div
+            class="absolute top-1/4 left-10 w-32 h-32 bg-purple-600 rounded-full blur-[100px] opacity-40 animate-pulse">
+        </div>
+        <div
+            class="absolute bottom-1/4 right-10 w-40 h-40 bg-cyan-600 rounded-full blur-[100px] opacity-40 animate-pulse">
+        </div>
+
+        <div class="z-10 max-w-5xl">
+            <span
+                class="px-4 py-1 rounded-sm border border-cyan-500/50 bg-cyan-900/20 text-cyan-300 text-sm font-bold tracking-[0.3em] mb-6 inline-block uppercase">The
+                Next Reality</span>
+            <h1
+                class="text-6xl md:text-9xl font-black mb-6 leading-none text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                VIRTUAL<br>REALITY
+            </h1>
+            <p class="text-2xl md:text-3xl text-gray-400 mb-10 font-light tracking-wider">
+                Don't just watch the future. <span class="text-white font-bold">Step inside it.</span>
+            </p>
+            <!-- <a href="#intro" class="relative px-10 py-4 bg-white text-black font-black text-lg tracking-widest uppercase hover:bg-cyan-400 transition duration-300 clip-path-polygon">
+                Initialize System
+            </a> -->
+            <a href="#intro"
+                class="relative inline-flex items-center px-12 py-4 overflow-hidden font-bold tracking-[0.2em] transition-all bg-purple-100 rounded-sm group">
+                <span
+                    class="absolute top-0 right-0 inline-block w-5 h-5 transition-all duration-500 ease-in-out bg-cyan-500 rounded group-hover:-mr-4 group-hover:-mt-4">
+                    <span
+                        class="absolute top-0 right-0 w-6 h-6 rotate-45 translate-x-1/2 -translate-y-1/2 bg-black"></span>
+                </span>
+
+                <span
+                    class="absolute bottom-0 rotate-180 left-0 inline-block w-5 h-5 transition-all duration-500 ease-in-out bg-cyan-500 rounded group-hover:-ml-4 group-hover:-mb-4">
+                    <span
+                        class="absolute top-0 right-0 w-6 h-6 rotate-45 translate-x-1/2 -translate-y-1/2 bg-black"></span>
+                </span>
+
+                <span
+                    class="absolute bottom-0 left-0 w-full h-full transition-all duration-500 ease-in-out delay-200 -translate-x-full bg-cyan-500 group-hover:translate-x-0"></span>
+
+                <span
+                    class="relative w-full text-center text-black transition-colors duration-200 ease-in-out group-hover:text-black uppercase brand-font">
+                    Initialize System
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <section id="intro" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-5xl font-bold mb-8">WHAT IS <span class="text-tech">VR?</span></h2>
+                <p class="text-xl text-gray-300 mb-6 leading-relaxed border-l-4 border-cyan-500 pl-6">
+                    Virtual Reality is a simulated experience that employs pose tracking and 3D near-eye displays to
+                    give the user an immersive feel of a virtual world.
+                </p>
+                <p class="text-gray-400 text-lg">
+                    It replaces your physical reality with a computer-generated one. Unlike AR (which adds to reality),
+                    VR <span class="text-white font-bold">replaces</span> it entirely.
+                </p><br>
+                <p class="text-gray-400 text-lg">
+                    Unlike traditional screens where you <span class="text-white font-bold">watch</span> a world, in VR
+                    you are <span class="text-white font-bold">inside</span> the world.
+                </p><br>
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-purple-500">
+                    <h3 class="text-xl font-semibold mb-2">Why do we need it?</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Risk-free training (Surgeons, Pilots).</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Immersive Education & History preservation.
+                        </li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Global remote collaboration.</li>
+                    </ul>
+                </div><br><br>
+                <div class="reveal delay-200">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="glass-card h-40 flex flex-col justify-center items-center rounded-2xl">
+                            <i class="fas fa-cube text-4xl text-cyan-400 mb-2"></i>
+                            <span>Immersion</span>
+                        </div>
+                        <div class="glass-card h-40 flex flex-col justify-center items-center rounded-2xl">
+                            <i class="fas fa-hand-paper text-4xl text-purple-400 mb-2"></i>
+                            <span>Interaction</span>
+                        </div>
+                        <div class="glass-card h-40 flex flex-col justify-center items-center rounded-2xl">
+                            <i class="fas fa-brain text-4xl text-pink-400 mb-2"></i>
+                            <span>Sensory Feedback</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="reveal delay-200 space-y-6">
+
+                <h3 class="text-3xl font-bold mb-6 text-gray-500">SYSTEM LOGS // HISTORY</h3>
+                
+                <div class="group flex gap-4 items-start p-4 hover:bg-white/5 rounded-lg transition">
+                    <div class="text-cyan-400 font-bold text-xl w-16">1962</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">Sensorama</h4>
+                        <p class="text-gray-400 text-sm">Morton Heilig's mechanical theatre. Wind, smell, and 3D video.</p>
+                    </div>
+                </div>
+
+                <div class="group flex gap-4 items-start p-4 hover:bg-white/5 rounded-lg transition">
+                    <div class="text-purple-400 font-bold text-xl w-16">1968</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">Sword of Damocles</h4>
+                        <p class="text-gray-400 text-sm">First HMD by Ivan Sutherland. Heavy and primitive wireframe graphics.</p>
+                    </div>
+                </div>
+
+                <div class="group flex gap-4 items-start p-4 hover:bg-white/5 rounded-lg transition">
+                    <div class="text-green-400 font-bold text-xl w-16">2012</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">Oculus Rift</h4>
+                        <p class="text-gray-400 text-sm">Palmer Luckey's Kickstarter that reignited the modern VR industry.</p>
+                    </div>
+                </div>
+            </div> -->
+            <div class="reveal delay-200 space-y-8 pl-6 border-l border-gray-800 ml-2 md:border-none md:ml-0 md:pl-0">
+                <h3 class="text-3xl font-bold mb-6 text-gray-500 md:col-span-2">SYSTEM LOGS // HISTORY</h3>
+
+                <div class="relative group">
+                    <div
+                        class="absolute left-[-33px] top-8 md:left-[-42px] w-4 h-4 rounded-full bg-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.8)] z-10">
+                    </div>
+
+                    <div
+                        class="flex flex-col md:flex-row gap-4 items-start p-6 bg-white/5 border border-white/5 rounded-xl hover:border-cyan-500/50 transition duration-300">
+                        <div class="text-cyan-400 font-bold text-2xl w-20 pt-1">1962</div>
+                        <div class="flex-1">
+                            <h4 class="text-2xl font-bold text-white mb-3">Sensorama</h4>
+                            <h6>Morton Heilig creates the first mechanical immersive theatre.</h6>
+                            <br>
+                            <div class="bg-black/50 p-4 rounded-lg border-l-2 border-cyan-500">
+                                <p class="text-gray-300 italic text-sm leading-relaxed">
+                                    "Known as the 'Father of VR,' Heilig built a machine that simulated a motorcycle
+                                    ride with wind, smell, and 3D visuals."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <div
+                        class="absolute left-[-33px] top-8 md:left-[-42px] w-4 h-4 rounded-full bg-purple-500 shadow-[0_0_15px_rgba(6,182,212,0.8)] z-10">
+                    </div>
+
+                    <div
+                        class="flex flex-col md:flex-row gap-4 items-start p-6 bg-white/5 border border-white/5 rounded-xl hover:border-purple-500/50 transition duration-300">
+                        <div class="text-purple-400 font-bold text-2xl w-20 pt-1">1968</div>
+                        <div class="flex-1">
+                            <h4 class="text-2xl font-bold text-white">Sword of Damocles</h4>
+                            <h6>Ivan Sutherland & Bob Sproull</h6>
+                            <br>
+                            <div class="bg-black/50 p-4 rounded-lg border-l-2 border-purple-500">
+                                <p class="text-gray-300 italic text-sm leading-relaxed">Ivan Sutherland created the
+                                    first HMD (Head Mounted Display). It was so heavy it had to be suspended from the
+                                    ceiling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <div
+                        class="absolute left-[-33px] top-8 md:left-[-42px] w-4 h-4 rounded-full bg-green-500 shadow-[0_0_15px_rgba(6,182,212,0.8)] z-10">
+                    </div>
+
+                    <div
+                        class="flex flex-col md:flex-row gap-4 items-start p-6 bg-white/5 border border-white/5 rounded-xl hover:border-green-500/50 transition duration-300">
+                        <div class="text-green-400 font-bold text-2xl w-20 pt-1">2012</div>
+                        <div>
+                            <h4 class="text-2xl font-bold text-white">Oculus Rift</h4>
+                            <h6>Palmer Luckey kickstarts the modern VR revolution.</h6>
+                            <br>
+                            <div class="bg-black/50 p-4 rounded-lg border-l-2 border-green-500">
+                                <p class="text-gray-400 text-sm mt-2">Luckey launched a Kickstarter campaign that raised
+                                    $2.4 million, eventually bought by Facebook (Meta), bringing VR to consumers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full py-12 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div
+                class="relative w-full h-[500px] rounded-3xl overflow-hidden group border border-white/10 shadow-[0_0_50px_rgba(0,243,255,0.2)]">
+                <img src="imgs/VR.png" alt="VR Immersion"
+                    class="w-full h-full object-cover transform transition duration-700 group-hover:scale-105">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90">
+                </div>
+                <div class="absolute bottom-10 left-10">
+                    <h3 class="text-4xl font-bold text-white mb-2">Total Immersion</h3>
+                    <p class="text-cyan-400 tracking-widest uppercase text-sm">Visualizing the Impossible</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="py-24 px-6 max-w-7xl mx-auto relative">
+        <h2 class="text-5xl font-bold text-center mb-16 reveal">INTERNAL <span class="text-fire">ARCHITECTURE</span>
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-xl reveal border-t-2 border-cyan-500">
+                <i class="fas fa-microchip text-5xl text-cyan-400 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-3">Stereoscopic Display</h3>
+                <p class="text-gray-400 leading-relaxed">Two screens split the image for each eye. Lenses distort the
+                    light to create a massive Field of View (FOV) and 3D depth perception.</p>
+            </div>
+            <div class="glass-card p-8 rounded-xl reveal delay-100 border-t-2 border-purple-500">
+                <i class="fas fa-arrows-up-down-left-right text-5xl text-purple-400 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-3">6D oF Tracking</h3>
+                <p class="text-gray-400 leading-relaxed">Internal gyroscopes and external cameras track "Six Degrees of
+                    Freedom" (XYZ axes + Rotation), mirroring your movements instantly.</p>
+            </div>
+            <div class="glass-card p-8 rounded-xl reveal delay-200 border-t-2 border-pink-500">
+                <i class="fas fa-hand-sparkles text-5xl text-pink-400 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-3">Haptics</h3>
+                <p class="text-gray-400 leading-relaxed">Controllers provide vibration feedback. Advanced gloves can
+                    even simulate texture and weight.</p>
+            </div>
+        </div>
+
+        <div class="mt-20 reveal">
+            <div class="glass-card p-10 rounded-2xl relative overflow-hidden text-center border border-yellow-500/30">
+                <div class="absolute inset-0 bg-gradient-to-r from-yellow-600/10 to-purple-600/10 z-0"></div>
+
+                <div class="relative z-10">
+                    <h3 class="text-4xl font-bold text-yellow-400 mb-4">THE MAGIC OF "PRESENCE"</h3>
+                    <p class="text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                        It is the specific psychological moment when your brain is tricked into believing the virtual
+                        world is real. The walls of your room disappear, and you are truly <span
+                            class="text-white font-bold italic">transported</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="titans" class="py-24 bg-gradient-to-b from-transparent to-black/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16 reveal">THE <span class="text-fire">TITANS</span></h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div
+                    class="reveal group relative glass-card rounded-3xl overflow-hidden hover:shadow-[0_0_40px_rgba(59,130,246,0.3)] transition-all duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-blue-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="p-10 relative z-10">
+                        <div class="flex justify-between items-start mb-8">
+                            <i class="fab fa-meta text-6xl text-blue-500"></i>
+                            <span
+                                class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded border border-blue-500/30">Accessible</span>
+                        </div>
+                        <h3 class="text-4xl font-bold mb-2 text-white">Meta Quest 3</h3>
+                        <p class="text-blue-200 font-medium mb-6">The People's VR</p>
+                        <ul class="space-y-3 text-gray-400">
+                            <li><i class="fas fa-check text-blue-500 mr-2"></i> Wireless & Standalone</li>
+                            <li><i class="fas fa-check text-blue-500 mr-2"></i> Focused on Gaming & Social</li>
+                            <li><i class="fas fa-check text-blue-500 mr-2"></i> Affordable Entry Point</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    class="reveal group relative glass-card rounded-3xl overflow-hidden hover:shadow-[0_0_40px_rgba(251,146,60,0.3)] transition-all duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-orange-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div class="p-10 relative z-10">
+                        <div class="flex justify-between items-start mb-8">
+                            <i class="fab fa-apple text-6xl text-gray-200"></i>
+                            <span
+                                class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded border border-orange-500/30">Premium</span>
+                        </div>
+                        <h3 class="text-4xl font-bold mb-2 text-white">Apple Vision Pro</h3>
+                        <p class="text-orange-200 font-medium mb-6">Spatial Computing</p>
+                        <ul class="space-y-3 text-gray-400">
+                            <li><i class="fas fa-check text-orange-500 mr-2"></i> Eye & Hand Tracking Only</li>
+                            <li><i class="fas fa-check text-orange-500 mr-2"></i> Productivity & Entertainment</li>
+                            <li><i class="fas fa-check text-orange-500 mr-2"></i> Ultra-High Resolution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="mb-20 reveal">
+            <h2 class="text-3xl font-bold mb-8">Where can we use <span class="text-tech">VR?</span></h2>
+            <div class="flex flex-wrap gap-4">
+                <span
+                    class="px-6 py-2 rounded-full bg-cyan-900/30 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500 hover:text-black transition-colors cursor-default">Healthcare
+                    (Surgery Sim)</span>
+                <span
+                    class="px-6 py-2 rounded-full bg-purple-900/30 border border-purple-500/30 text-purple-300 hover:bg-purple-500 hover:text-black transition-colors cursor-default">Real
+                    Estate (Virtual Tours)</span>
+                <span
+                    class="px-6 py-2 rounded-full bg-pink-900/30 border border-pink-500/30 text-pink-300 hover:bg-pink-500 hover:text-black transition-colors cursor-default">Military
+                    Training</span>
+                <span
+                    class="px-6 py-2 rounded-full bg-green-900/30 border border-green-500/30 text-green-300 hover:bg-green-500 hover:text-black transition-colors cursor-default">Automotive
+                    Design</span>
+                <span
+                    class="px-6 py-2 rounded-full bg-yellow-900/30 border border-yellow-500/30 text-yellow-300 hover:bg-yellow-500 hover:text-black transition-colors cursor-default">Education</span>
+            </div>
+        </div>
+        <h2 class="text-4xl font-bold mb-12 text-center reveal">CRITICAL <span class="text-gray-500">ANALYSIS</span>
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="reveal glass-card p-8 rounded-xl border-l-4 border-green-500">
+                <h3 class="text-2xl font-bold text-green-400 mb-6">ADVANTAGES</h3>
+                <ul class="space-y-4 text-lg text-gray-300">
+                    <li class="flex items-center"><i class="fas fa-plus-circle text-green-500 mr-3"></i> <span>Training
+                            safely (Surgery/Flight)</span></li>
+                    <li class="flex items-center"><i class="fas fa-plus-circle text-green-500 mr-3"></i> <span>Unmatched
+                            Education immersion</span></li>
+                    <li class="flex items-center"><i class="fas fa-plus-circle text-green-500 mr-3"></i> <span>Remote
+                            Collaboration</span></li>
+                </ul>
+            </div>
+            <div class="reveal glass-card p-8 rounded-xl border-l-4 border-red-500">
+                <h3 class="text-2xl font-bold text-red-400 mb-6">LIMITATIONS</h3>
+                <ul class="space-y-4 text-lg text-gray-300">
+                    <li class="flex items-center"><i class="fas fa-minus-circle text-red-500 mr-3"></i> <span>Motion
+                            Sickness / Eye Strain</span></li>
+                    <li class="flex items-center"><i class="fas fa-minus-circle text-red-500 mr-3"></i> <span>High
+                            Hardware Cost</span></li>
+                    <li class="flex items-center"><i class="fas fa-minus-circle text-red-500 mr-3"></i> <span>Isolation
+                            from physical world</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="video-zone" class="w-full py-16 bg-black reveal">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-white"><i class="fas fa-play-circle text-cyan-500 mr-2"></i>
+                EXPERIENCE <span class="text-tech">IMMERSION</h2>
+
+            <div
+                class="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-800 shadow-[0_0_100px_rgba(0,243,255,0.15)]">
+                <!-- <video controls class="w-full h-full object-cover">
+                    <source src=""
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video> -->
+            </div>
+            <p class="mt-4 text-gray-500 text-sm">Recommended: Use Full Screen for details.</p>
+        </div>
+    </section>
+
+    <section id="college" class="py-24 px-6 max-w-7xl mx-auto">
+        <div
+            class="reveal glass-card rounded-2xl p-8 mb-16 flex flex-col md:flex-row items-center justify-between border-b-4 border-cyan-500">
+            <div class="w-24 h-24 bg-white/10 rounded-full flex items-center justify-center mb-4 md:mb-0">
+                <i class="fas fa-university text-4xl text-gray-400"></i>
+            </div>
+
+            <div class="text-center flex-1 px-4">
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-2 uppercase tracking-widest">SMT. czmg bca
+                    college</h2>
+                <h3 class="text-xl text-cyan-400 font-bold mb-1">Bachelor of Computer Applications</h3>
+                <p class="text-gray-400 tracking-widest">ACADEMIC YEAR 2024 - 2027</p>
+            </div>
+
+            <div class="w-24 h-24 bg-white/10 rounded-full flex items-center justify-center mt-4 md:mt-0">
+                <i class="fas fa-graduation-cap text-4xl text-gray-400"></i>
+            </div>
+        </div>
+
+        <h3 class="text-2xl font-bold text-center mb-10 text-gray-500 tracking-[0.5em] uppercase reveal">Presenters</h3>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div
+                class="reveal group relative glass-card rounded-xl overflow-hidden flex flex-row border border-white/5 hover:border-cyan-500/50 hover:shadow-[0_0_40px_rgba(6,182,212,0.3)] transition-all duration-500">
+                <div
+                    class="absolute inset-0 bg-gradient-to-br from-cyan-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+
+                <div class="flex-1 p-6 flex flex-col justify-center text-right">
+                    <h4 class="text-2xl font-bold text-white">Dhruvrajsinh Padhiyar</h4>
+                    <p class="text-cyan-400 text-sm mb-2">Designer & Researcher </p>
+                    <p class="text-teal-400 text-sm">BCA(Sem-4)</p>
+                </div>
+                <div class="w-1/3 bg-gray-800">
+                    <img src="imgs/D.jpg"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+            </div>
+
+            <div
+                class="reveal group glass-card rounded-xl overflow-hidden flex flex-row border border-white/5 hover:border-purple-500/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.3)] transition-all duration-500">
+                <div
+                    class="absolute inset-0 bg-gradient-to-br from-purple-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div class="w-1/3 bg-gray-800">
+                    <img src="imgs/K.jpg"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="flex-1 p-6 flex flex-col justify-center text-left">
+                    <h4 class="text-2xl font-bold text-white">Khushal Parmar</h4>
+                    <p class="text-purple-400 text-sm mb-2">Web Developer</p>
+                    <p class="text-teal-400 text-sm">BCA(Sem-4)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-cyan-900/20 to-transparent"></div>
+        <div class="max-w-4xl mx-auto relative z-10 reveal">
+            <h2 class="text-6xl font-black mb-8 text-white">THE <span class="text-fire">FUTURE</span> IS NOW</h2>
+            <h4>VR is shrinking. Headsets are becoming glasses. The future is Social, Wireless, and Hyper-realistic. As
+                AI integrates with VR, we won't just visit worlds; we will generate them instantly with our voice.</h4>
+            <br>
+            <hr>
+            <br>
+            <div
+                class="glass-card p-10 rounded-3xl border-t-4 border-yellow-500 shadow-[0_0_60px_rgba(255,215,0,0.15)]">
+                <p class="text-2xl text-gray-200 leading-relaxed font-light">
+                    Virtual Reality is not just a gaming peripheral. It is the next major computing platform. It
+                    democratizes experience, allowing anyone, anywhere, to do anything. We are standing at the edge of a
+                    new digital frontier.
+                </p>
+                <div class="mt-8 text-yellow-500 font-bold tracking-widest uppercase">
+                    Presentation End // Thank You
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- <footer class="bg-black py-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+        <p class="text-teal-900 font-semibold ">&copy; 2026 Phoenix Vision | Designed & Developed by D. Padhiyar | Presentation Of VR.</p>
+    </footer> -->
+    <footer class="pb-10 pt-2 px-6 reveal">
+        <div
+            class="max-w-4xl mx-auto glass-card rounded-full px-8 py-4 flex flex-col md:flex-row items-center justify-between border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <div class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></div>
+                <span class="brand-font text-sm font-bold tracking-widest text-white uppercase">Phoenix Vision</span>
+                | &copy; 2026
+            </div>
+
+            <div class="text-teal-500 text-xl tracking-tighter uppercase font-medium">
+                Design <span class="text-white">&</span> Developed <span class="text-white">by</span> D. Padhiyar
+            </div>
+
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                | &nbsp;<p>Presentation</p>
+
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300">
+                    <i class="fas fa-code"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-6">
+            <p class="text-[10px] text-gray-400 uppercase tracking-[0.4em]">All Systems Operational // Immersive
+                Experience</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Smooth Hover for Titans (Mouse Movement Effect)
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // loading js
+
+        window.addEventListener("load", function () {
+
+            setTimeout(function () {
+                document.getElementById("loader").style.opacity = "0";
+                document.getElementById("loader").style.transition = "0.8s";
+
+                setTimeout(() => {
+                    document.getElementById("loader").style.display = "none";
+                }, 800)
+
+            }, 2000)
+
+        })
+    </script>
+</body>
+<div id="loader">
+    <div class="vr-loader">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <p>Entering Virtual Reality...</p>
+    </div>
+</div>
+
+</html>
